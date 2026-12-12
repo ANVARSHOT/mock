@@ -258,7 +258,7 @@ body{color:#17323d}
       <li>After Reading comes the Writing test (60 minutes).</li>
       <li>Check your volume and headphones before you start.</li>
     </ul>
-    <input id="first" class="name" placeholder="Ismingiz" maxlength="40" autocomplete="off">
+    <video class="ux-video" src="listening.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:10px;margin:0 0 12px"></video><input id="first" class="name" placeholder="Ismingiz" maxlength="40" autocomplete="off">
     <input id="last" class="name" placeholder="Familiyangiz" maxlength="40" autocomplete="off">
     <p id="name-err" class="bad" hidden>Ism va familiyangizni yozing.</p>
     <button id="start-btn" type="button" disabled>Audio yuklanmoqda…</button>
@@ -270,7 +270,7 @@ body{color:#17323d}
   <div class="start-card">
     <h1>Listening test tugadi</h1>
     <p class="s-sub">Reading test: 3 passages · 40 questions · 60 minutes.<br>The timer starts as soon as you press the button. The test ends automatically when the time is over.</p>
-    <button id="to-reading" type="button">Reading testga o'tish</button>
+    <video class="ux-video" src="reading.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:10px;margin:0 0 12px"></video><button id="to-reading" type="button">Reading testga o'tish</button>
   </div>
 </div>
 
@@ -278,7 +278,7 @@ body{color:#17323d}
   <div class="start-card">
     <h1>Reading test tugadi</h1>
     <p class="s-sub">Writing test: Task 1 va Task 2 · 60 minutes.<br>The timer starts as soon as you press the button. The test ends automatically when the time is over.</p>
-    <button id="to-writing" type="button">Writing testga o'tish</button>
+    <video class="ux-video" src="writing.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:10px;margin:0 0 12px"></video><button id="to-writing" type="button">Writing testga o'tish</button>
   </div>
 </div>
 
@@ -925,5 +925,6 @@ body{background:#f3f7f8}
   btn.before(t);
 })();
 </script>
+<script>['start-btn','to-reading','to-writing'].forEach(id=>document.getElementById(id).addEventListener('click',()=>document.querySelectorAll('.ux-video').forEach(x=>x.pause())));</script>
 </body>
 </html>
